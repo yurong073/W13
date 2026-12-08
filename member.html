@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員專區 - 拾光毛孩咖啡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #52796f;
+      --primary-dark: #354f52;
+      --secondary: #84a98c;
+      --bg: #f6f8f5;
+      --card-bg: #ffffff;
+      --text-main: #2f3e46;
+      --text-muted: #52635d;
+      --border: #dce5de;
+      --shadow: 0 8px 24px rgba(47, 62, 70, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .top-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #eef4ef;
+      color: var(--primary-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background-color: #fbfdfb;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #fbfdfb;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 26px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background-color: #fdf2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .status-msg.error {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      display: block;
+    }
+
+    .status-msg.ok {
+      background-color: #eef4ef;
+      color: var(--primary-dark);
+      border: 1px solid var(--secondary);
+      display: block;
+    }
+
+    .member-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pet-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .pet-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background-color: #fbfdfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pet-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .pet-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pet-note {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a href="index.html" class="nav-brand">🐾 拾光毛孩咖啡</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html">份量計算</a>
+        <a href="lookup.html">成分查詢</a>
+        <a href="copy.html">打卡文案</a>
+        <a href="member.html" class="active">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">會員專區</h1>
+    <p class="page-subtitle">登入後可以記錄你的毛孩資料，下次來店裡更方便！</p>
+
+    <!-- 未登入畫面 -->
+    <section id="authSection" class="card" style="display: none;">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">登入</button>
+        <button type="button" class="tab-btn" id="tabRegister">註冊新帳號</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group">
+          <label for="username">帳號名稱</label>
+          <input type="text" id="username" placeholder="至少 2 個字" required>
+        </div>
+        <div class="form-group">
+          <label for="password">密碼</label>
+          <input type="password" id="password" placeholder="至少 4 個字" required>
+        </div>
+        <button type="submit" class="btn-primary" id="authSubmitBtn">登入</button>
+        <div id="authMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- 已登入畫面 -->
+    <section id="memberSection" style="display: none;">
+      <div class="card">
+        <div class="member-header">
+          <div>
+            <h2 style="color: var(--primary-dark);">歡迎回來，<span id="displayUsername"></span>！</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">這裡只會顯示你自己的毛孩資料。</p>
+          </div>
+          <button type="button" class="btn-outline" id="logoutBtn">登出</button>
+        </div>
+
+        <h3 style="margin-bottom: 12px; color: var(--primary-dark);">新增我的毛孩</h3>
+        <form id="petForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="petName">毛孩名字</label>
+              <input type="text" id="petName" placeholder="例如：球球" required>
+            </div>
+            <div class="form-group">
+              <label for="petSpecies">種類</label>
+              <select id="petSpecies" required>
+                <option value="狗狗">狗狗</option>
+                <option value="貓咪">貓咪</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="petSize">體型</label>
+              <select id="petSize" required>
+                <option value="小型">小型</option>
+                <option value="中型">中型</option>
+                <option value="大型">大型</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="petNote">備註（過敏食材、個性等）</label>
+            <input type="text" id="petNote" placeholder="例如：不吃牛肉、喜歡玩球">
+          </div>
+          <button type="submit" class="btn-primary">新增毛孩</button>
+          <div id="petMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 16px; color: var(--primary-dark);">我的毛孩清單</h3>
+        <div id="petList" class="pet-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let authMode = 'login';
+
+    const authSection = document.getElementById('authSection');
+    const memberSection = document.getElementById('memberSection');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authMsg = document.getElementById('authMsg');
+    const petMsg = document.getElementById('petMsg');
+
+    function showMsg(el, text, isError) {
+      el.textContent = text;
+      el.className = 'status-msg ' + (isError ? 'error' : 'ok');
+    }
+
+    function clearMsg(el) {
+      el.textContent = '';
+      el.className = 'status-msg';
+    }
+
+    tabLogin.addEventListener('click', () => {
+      authMode = 'login';
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      authSubmitBtn.textContent = '登入';
+      clearMsg(authMsg);
+    });
+
+    tabRegister.addEventListener('click', () => {
+      authMode = 'register';
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      authSubmitBtn.textContent = '註冊並登入';
+      clearMsg(authMsg);
+    });
+
+    async function checkSession() {
+      try {
+        const res = await fetch('/api/auth');
+        const data = await res.json();
+        if (data.user) {
+          document.getElementById('displayUsername').textContent = data.user.username;
+          authSection.style.display = 'none';
+          memberSection.style.display = 'block';
+          loadPets();
+        } else {
+          authSection.style.display = 'block';
+          memberSection.style.display = 'none';
+        }
+      } catch {
+        authSection.style.display = 'block';
+        memberSection.style.display = 'none';
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMsg(authMsg);
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: authMode, username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMsg(authMsg, data.error || '操作失敗', true);
+          return;
+        }
+        document.getElementById('authForm').reset();
+        await checkSession();
+      } catch {
+        showMsg(authMsg, '連線失敗，請確認網站已部署到 Vercel 或使用 vercel dev 啟動', true);
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logout' }),
+      });
+      await checkSession();
+    });
+
+    async function loadPets() {
+      const listEl = document.getElementById('petList');
+      listEl.innerHTML = '<p style="color: var(--text-muted);">載入中...</p>';
+      try {
+        const res = await fetch('/api/pets');
+        const data = await res.json();
+        if (!res.ok) {
+          listEl.innerHTML = '<p style="color: #b91c1c;">無法載入毛孩資料</p>';
+          return;
+        }
+        if (data.pets.length === 0) {
+          listEl.innerHTML = '<p style="color: var(--text-muted);">目前還沒有毛孩資料，快從上方新增一隻吧！</p>';
+          return;
+        }
+        listEl.innerHTML = '';
+        data.pets.forEach((pet) => {
+          const card = document.createElement('div');
+          card.className = 'pet-card';
+          card.innerHTML = `
+            <div>
+              <div class="pet-name">${escapeHtml(pet.name)}</div>
+              <div class="pet-meta">${escapeHtml(pet.species)} · ${escapeHtml(pet.size)}</div>
+              ${pet.note ? `<div class="pet-note" style="margin-top:6px;">備註：${escapeHtml(pet.note)}</div>` : ''}
+            </div>
+            <div>
+              <button type="button" class="btn-danger" data-id="${pet.id}">刪除</button>
+            </div>
+          `;
+          card.querySelector('.btn-danger').addEventListener('click', () => deletePet(pet.id));
+          listEl.appendChild(card);
+        });
+      } catch {
+        listEl.innerHTML = '<p style="color: #b91c1c;">連線失敗</p>';
+      }
+    }
+
+    document.getElementById('petForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMsg(petMsg);
+      const name = document.getElementById('petName').value;
+      const species = document.getElementById('petSpecies').value;
+      const size = document.getElementById('petSize').value;
+      const note = document.getElementById('petNote').value;
+
+      try {
+        const res = await fetch('/api/pets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, species, size, note }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMsg(petMsg, data.error || '新增失敗', true);
+          return;
+        }
+        document.getElementById('petForm').reset();
+        showMsg(petMsg, '已成功新增毛孩！', false);
+        loadPets();
+      } catch {
+        showMsg(petMsg, '連線失敗', true);
+      }
+    });
+
+    async function deletePet(id) {
+      try {
+        const res = await fetch(`/api/pets?id=${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          loadPets();
+        }
+      } catch {
+        // ignore
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
